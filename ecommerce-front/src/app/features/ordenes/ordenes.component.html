@@ -1,0 +1,57 @@
+<app-top-navbar [nombreUsuario]="nombreUsuario"></app-top-navbar>
+
+<div class="p-6 space-y-6">
+  <div class="flex justify-between items-center">
+    <h2 class="text-2xl font-bold">Órdenes</h2>
+  </div>
+
+ <div class="bg-white shadow rounded p-4 overflow-x-auto">
+    <table class="min-w-full text-sm text-left">
+      <thead class="bg-gray-100 text-gray-700">
+        <tr>
+          <th class="py-2 px-4">ID</th>
+          <th class="py-2 px-4">Cliente</th>
+          <th class="py-2 px-4">Productos</th>
+          <th class="py-2 px-4">Total</th>
+          <th class="py-2 px-4">Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let orden of ordenesFiltradas" class="border-b hover:bg-gray-50">
+          <td class="py-2 px-4">{{ orden.id }}</td>
+          <td class="py-2 px-4">{{ orden.cliente }}</td>
+          <td class="py-2 px-4">
+            <div>
+              <button (click)="verProductos(orden.detalles)">
+                <lucide-icon name="eye" class="w-5 h-5 text-indigo-600 hover:text-indigo-800"></lucide-icon>
+              </button>
+            </div>
+          </td>
+          <td class="py-2 px-4">${{ orden.total | number:'1.0-0' }}</td>
+          <td class="py-2 px-4">{{ orden.fecha | date:'shortDate' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div *ngIf="mostrarModal" class="fixed inset-0 bg-gray-200 bg-opacity-60 flex items-center justify-center z-50 backdrop-blur-sm">
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold">Detalles de Productos</h3>
+      <button (click)="cerrarModal()" class="text-gray-500 hover:text-gray-800">&times;</button>
+    </div>
+    <ul class="space-y-2">
+      <li *ngFor="let p of productosModal" class="border-b pb-2">
+        <p class="font-semibold">{{ p.nombreProducto || ('Producto #' + p.productoId) }}</p>
+        <p class="text-sm text-gray-600">Cantidad: {{ p.cantidad }}</p>
+        <p class="text-sm text-gray-600">Precio Unitario: {{ p.precioUnitario | currency:'COP':'symbol' }}</p>
+      </li>
+    </ul>
+    <div class="text-right mt-4">
+      <button (click)="cerrarModal()" class="bg-indigo-600 text-white px-4 py-1 rounded hover:bg-indigo-700">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</div>

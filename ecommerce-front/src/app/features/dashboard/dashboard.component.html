@@ -1,0 +1,71 @@
+<app-top-navbar [nombreUsuario]="nombreUsuario"></app-top-navbar>
+
+<div class="p-6 space-y-6">
+  <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4" role="alert">
+    <p class="font-bold">¡Hola {{ nombreUsuario }}!</p>
+    <p *ngIf="rolUsuario === 'admin'">Desde aquí puedes gestionar productos, órdenes, clientes y ver reportes del sistema.</p>
+    <p *ngIf="rolUsuario === 'cliente'">Aquí puedes revisar tus últimas compras y órdenes realizadas.</p>
+  </div>
+  <div *ngIf="descuentosActivos.length > 0" class="bg-yellow-100 p-4 rounded shadow mb-6">
+    <h3 class="font-bold mb-2">🎉 Descuentos Activos</h3>
+    <ul class="list-disc list-inside">
+      <li *ngFor="let d of descuentosActivos">
+        <span class="font-medium">{{ d.nombre }}</span> - 
+        <span>{{ d.porcentaje }}% ({{ d.tipo }})</span>
+      </li>
+    </ul>
+  </div>
+  <div *ngIf="rolUsuario === 'cliente'" class="bg-purple-100 p-4 rounded shadow mb-6">
+    <h3 class="font-bold mb-2">Promociones Especiales</h3>
+    <ul class="list-disc list-inside text-sm">
+      <li>Si compras durante un <strong>horario con promoción</strong>, obtendrás <strong>10% de descuento</strong>.</li>
+      <li>Puedes activar la opción de <strong>pedido aleatorio</strong> con posibilidad de ganar <strong>50% de descuento</strong>.</li>
+      <li>Si eres un <strong>cliente frecuente</strong> (más de 2 compras), recibes <strong>5% de descuento adicional</strong>.</li>
+    </ul>
+  </div>
+  <!-- KPIs -->
+  <div *ngIf="rolUsuario === 'admin'" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white shadow rounded p-4 text-center space-y-2">
+      <lucide-icon name="package" class="mx-auto w-8 h-8 text-indigo-600"></lucide-icon>
+      <h3 class="text-lg font-semibold text-gray-700">Productos</h3>
+      <p class="text-3xl font-bold text-indigo-600">{{ totalProductos }}</p>
+    </div>
+    <div class="bg-white shadow rounded p-4 text-center space-y-2">
+      <lucide-icon name="shopping-cart" class="mx-auto w-8 h-8 text-green-600"></lucide-icon>
+      <h3 class="text-lg font-semibold text-gray-700">Órdenes</h3>
+      <p class="text-3xl font-bold text-green-600">{{ totalOrdenes }}</p>
+    </div>
+    <div class="bg-white shadow rounded p-4 text-center space-y-2">
+      <lucide-icon name="users" class="mx-auto w-8 h-8 text-yellow-600"></lucide-icon>
+      <h3 class="text-lg font-semibold text-gray-700">Clientes Frecuentes</h3>
+      <p class="text-3xl font-bold text-yellow-600">{{ clientesFrecuentes }}</p>
+    </div>
+  </div>
+
+  <!-- Tabla de órdenes recientes -->
+  <div class="bg-white shadow rounded p-4">
+    <h3 class="text-lg font-semibold mb-4">
+      {{ rolUsuario === 'admin' ? 'Últimas Órdenes' : 'Tus últimas órdenes' }}
+    </h3>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-left text-sm">
+        <thead>
+          <tr class="bg-gray-100 text-gray-700">
+            <th class="py-2 px-4">ID</th>
+            <th class="py-2 px-4">Cliente</th>
+            <th class="py-2 px-4">Total</th>
+            <th class="py-2 px-4">Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let orden of rolUsuario === 'admin' ? ordenesRecientes : ordenesCliente" class="border-b hover:bg-gray-50">
+            <td class="py-2 px-4">{{ orden.id }}</td>
+            <td class="py-2 px-4">{{ orden.cliente }}</td>
+            <td class="py-2 px-4">${{ orden.total | number:'1.0-0' }}</td>
+            <td class="py-2 px-4">{{ orden.fecha | date:'shortDate' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div
+  class="h-screen w-screen bg-no-repeat bg-cover bg-center flex items-center justify-center"
+  style="background-image: url('/assets/fondo_ecom.jpg'); background-position: center bottom;"
+>
+  <div class="bg-white/80 backdrop-blur-md rounded-xl p-7 w-full max-w-md shadow-xl">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      <h2 class="text-2xl font-bold text-center text-gray-700">Iniciar Sesión</h2>
+
+      <div class="space-y-1">
+        <label for="correo" class="block text-sm font-medium text-gray-600">Correo:</label>
+        <input
+          id="correo"
+          type="email"
+          formControlName="correo"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="tucorreo@ejemplo.com"
+        />
+        <p *ngIf="loginForm.get('correo')?.invalid && loginForm.get('correo')?.touched" class="text-sm text-red-500">
+          Correo inválido.
+        </p>
+      </div>
+
+      <div class="space-y-1">
+        <label for="contrasena" class="block text-sm font-medium text-gray-600">Contraseña:</label>
+        <input
+          id="contrasena"
+          type="password"
+          formControlName="contrasena"
+          class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="********"
+        />
+        <p *ngIf="loginForm.get('contrasena')?.invalid && loginForm.get('contrasena')?.touched" class="text-sm text-red-500">
+          Contraseña requerida.
+        </p>
+      </div>
+
+      <div *ngIf="errorMsg" class="text-center text-red-600 font-medium">
+        {{ errorMsg }}
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loginForm.invalid"
+        class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition disabled:bg-gray-400"
+      >
+        Ingresar
+      </button>
+    </form>
+  </div>
+</div>

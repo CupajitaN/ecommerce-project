@@ -1,0 +1,42 @@
+<app-top-navbar [nombreUsuario]="nombreUsuario"></app-top-navbar>
+
+<div class="p-6 space-y-6">
+  <!-- Header -->
+  <div class="flex justify-between items-center">
+    <h2 class="text-2xl font-bold">Descuentos</h2>
+    <button 
+      class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700"
+      (click)="crearDescuento()">
+      + Crear Descuento
+    </button>
+  </div>
+
+  <!-- Tabla -->
+  <div class="bg-white shadow rounded p-4 overflow-x-auto">
+    <table class="min-w-full text-sm text-left">
+      <thead class="bg-gray-100 text-gray-700">
+        <tr>
+          <th class="py-2 px-4">Nombre</th>
+          <th class="py-2 px-4">Tipo</th>
+          <th class="py-2 px-4">Porcentaje</th>
+          <th class="py-2 px-4">Inicio</th>
+          <th class="py-2 px-4">Fin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of descuentos" class="border-b hover:bg-gray-50">
+          <td class="py-2 px-4">{{ d.nombre }}</td>
+          <td class="py-2 px-4">{{ d.tipo }}</td>
+          <td class="py-2 px-4">{{ d.porcentaje }}%</td>
+          <td class="py-2 px-4">{{ d.fechaInicio | date: 'short' }}</td>
+          <td class="py-2 px-4">{{ d.fechaFin | date: 'short' }}</td>
+        </tr>
+        <tr *ngIf="descuentos.length === 0">
+          <td colspan="5" class="py-4 px-4 text-center text-gray-500">
+            No hay descuentos registrados
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

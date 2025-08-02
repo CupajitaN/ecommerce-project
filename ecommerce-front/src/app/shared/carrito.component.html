@@ -1,0 +1,63 @@
+<div class="relative">
+  <button
+    class="relative"
+    (click)="toggleLista()"
+    aria-label="Ver carrito"
+  >
+    <lucide-icon name="shopping-cart" class="w-6 h-6 text-indigo-700"></lucide-icon>
+    <span
+      *ngIf="productos.length"
+      class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full px-1"
+    >
+      {{ productos.length }}
+    </span>
+  </button>
+
+  <div
+    *ngIf="mostrarLista"
+    class="absolute right-0 mt-2 w-64 bg-white border rounded shadow-lg z-50"
+  >
+    <div class="p-4">
+      <h3 class="font-bold mb-2">Carrito</h3>
+      <ul>
+        <li
+          *ngFor="let p of productos"
+          class="text-sm border-b border-gray-200 py-1"
+        >
+        <div>
+          <div class="font-semibold text-sm">{{ p.nombre }}</div>
+          <div class="text-xs text-gray-500">{{ p.descripcion }}</div>
+
+          <div *ngIf="p.descuento; else sinDescuento" class="flex items-center gap-2 mt-1">
+            <span class="text-gray-500 line-through text-xs">
+              {{ p.precio | currency: 'COP':'symbol' }}
+            </span>
+            <span class="text-red-600 font-semibold text-sm">
+              {{ calcularPrecioConDescuento(p.precio, p.descuento.porcentaje) | currency: 'COP':'symbol' }}
+            </span>
+          </div>
+          <ng-template #sinDescuento>
+            <div class="text-indigo-600 font-semibold text-sm mt-1">
+              {{ p.precio | currency: 'COP':'symbol' }}
+            </div>
+          </ng-template>
+        </div>
+        </li>
+      </ul>
+      <p *ngIf="!productos.length" class="text-sm text-gray-400">Vacío</p>
+    </div>
+
+    <div *ngIf="productos.length > 0" class="border-t px-4 pt-2 space-y-2">
+      <div class="font-semibold text-right">
+        Total: {{ obtenerTotal() | currency:'COP':'symbol' }}
+      </div>
+      <button
+        (click)="irAlCarrito()"
+        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-1 rounded text-sm"
+      >
+        Ir al carrito
+      </button>
+    </div>
+    <div class="p-6 space-y-6"></div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<app-top-navbar [nombreUsuario]="nombreUsuario"></app-top-navbar>
+
+<div class="flex justify-end px-6 pt-4">
+  <app-carrito></app-carrito>
+</div>
+
+<div class="p-6 space-y-6 max-w-7xl mx-auto">
+
+    <div class="flex justify-end">
+        <button
+            (click)="volverATienda()"
+            class="text-indigo-600 font-semibold hover:underline flex items-center gap-2"
+        >
+            <lucide-icon name="arrow-left" class="w-4 h-4"></lucide-icon>
+            Volver a la tienda
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-gray-100 p-6 rounded flex items-center justify-center">
+        <img [src]="producto?.imagen" alt="Imagen" class="max-h-[500px] object-contain" />
+        </div>
+
+        <div>
+        <h1 class="text-3xl font-bold mb-2">{{ producto?.nombre }}</h1>
+        <p class="text-gray-700 mb-4">{{ producto?.descripcion }}</p>
+        <div class="mb-6">
+            <ng-container *ngIf="producto?.descuento; else sinDescuento">
+                <p class="text-lg text-gray-500 line-through">
+                {{ producto?.precio | currency: 'COP':'symbol' }}
+                </p>
+                <p class="text-2xl text-red-600 font-bold">
+                {{
+                    calcularPrecioConDescuento(producto?.precio, producto?.descuento?.porcentaje)
+                    | currency: 'COP':'symbol'
+                }}
+                </p>
+                <p class="text-sm text-green-600">
+                ¡{{ producto?.descuento?.porcentaje }}% de descuento!
+                </p>
+            </ng-container>
+
+            <ng-template #sinDescuento>
+                <p class="text-2xl text-indigo-600 font-bold">
+                {{ producto?.precio | currency: 'COP':'symbol' }}
+                </p>
+            </ng-template>
+        </div>
+        <button 
+            (click)="agregarAlCarrito()" 
+            class="bg-indigo-600 text-white px-6 py-3 rounded hover:bg-indigo-700 w-full">
+            Añadir al carrito
+        </button>
+        </div>
+    </div>
+</div>

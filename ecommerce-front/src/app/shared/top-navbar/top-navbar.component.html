@@ -1,0 +1,52 @@
+<nav class="bg-gray-800 text-white px-4 py-2 shadow flex items-center justify-between">
+  <div class="text-lg font-semibold">🛒 E-commerce</div>
+
+  <!-- Botón hamburguesa (móvil) -->
+  <button class="md:hidden" (click)="mostrarMenu = !mostrarMenu">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+
+  <!-- Menú principal (pantallas grandes) -->
+  <div class="hidden md:flex gap-6 items-center">
+    <a routerLink="/dashboard" routerLinkActive="underline">Inicio</a>
+    <a routerLink="/tienda" routerLinkActive="underline">Tienda</a>
+    <a *ngIf="rolUsuario === 'admin'" routerLink="/productos" routerLinkActive="underline">Productos</a>
+    <a *ngIf="rolUsuario === 'admin'" routerLink="/inventario" routerLinkActive="underline">Inventario</a>
+    <a routerLink="/ordenes" routerLinkActive="underline">Órdenes</a>
+    <a *ngIf="rolUsuario === 'admin'" routerLink="/categorias" routerLinkActive="underline">Categoría</a>
+    <a *ngIf="rolUsuario === 'admin'" routerLink="/reportes" routerLinkActive="underline">Reportes</a>
+    <a *ngIf="rolUsuario === 'admin'" routerLink="/descuentos" routerLinkActive="underline">Descuentos</a>
+    <a *ngIf="rolUsuario === 'admin'" routerLink="/usuarios" routerLinkActive="underline">Usuarios</a>
+  </div>
+
+  <!-- Usuario y logout (pantallas grandes) -->
+  <div class="hidden md:flex gap-4 items-center">
+    <span>Hola, {{ nombreUsuario }}</span>
+    <button (click)="cerrarSesion()" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm">
+      Cerrar sesión
+    </button>
+  </div>
+</nav>
+
+<!-- Menú desplegable (pantallas pequeñas) -->
+<div *ngIf="mostrarMenu" class="md:hidden bg-gray-700 text-white p-4 space-y-2">
+  <a routerLink="/dashboard">Inicio</a><br>
+  <a routerLink="/tienda">Tienda</a><br>
+  <a *ngIf="rolUsuario === 'admin'" routerLink="/productos">Productos</a><br>
+  <a *ngIf="rolUsuario === 'admin'" routerLink="/inventario">Inventario</a><br>
+  <a routerLink="/ordenes">Órdenes</a><br>
+  <a *ngIf="rolUsuario === 'admin'" routerLink="/categorias">Categoría</a><br>
+  <a *ngIf="rolUsuario === 'admin'" routerLink="/reportes">Reportes</a><br>
+  <a *ngIf="rolUsuario === 'admin'" routerLink="/descuentos">Descuentos</a><br>
+  <a *ngIf="rolUsuario === 'admin'" routerLink="/usuarios">Usuarios</a><br>
+
+  <div class="mt-4 flex justify-between items-center">
+    <span>Hola, {{ nombreUsuario }}</span>
+    <button (click)="cerrarSesion()" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm">
+      Cerrar sesión
+    </button>
+  </div>
+</div>

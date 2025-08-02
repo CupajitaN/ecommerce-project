@@ -1,0 +1,45 @@
+<app-top-navbar [nombreUsuario]="nombreUsuario"></app-top-navbar>
+
+<div class="p-6 max-w-2xl mx-auto space-y-6">
+  <h2 class="text-2xl font-bold">
+    {{ esEdicion ? 'Editar Usuario' : 'Crear Usuario' }}
+  </h2>
+
+  <form (ngSubmit)="crearUsuario()" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Nombre</label>
+      <input type="text" [(ngModel)]="nuevoUsuario.nombre" name="nombre"
+             class="w-full border rounded px-3 py-2" required />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Correo</label>
+      <input type="email" [(ngModel)]="nuevoUsuario.correo" name="correo"
+             class="w-full border rounded px-3 py-2" required />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Contraseña</label>
+      <input type="password" [(ngModel)]="nuevoUsuario.contrasena" name="contrasena"
+             class="w-full border rounded px-3 py-2" required />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Rol</label>
+        <select [(ngModel)]="nuevoUsuario.rol" name="rol"
+            class="w-full border rounded px-3 py-2">
+          <option *ngFor="let rol of roles" [value]="rol.nombre">
+            {{ rol.nombre | roleFormat  }}
+          </option>
+        </select>
+    </div>
+
+    <div class="flex justify-end gap-4">
+      <button type="button" (click)="cancelar()">Cancelar</button>
+      <button type="submit"
+            class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+        {{ esEdicion ? 'Actualizar Usuario' : 'Crear Usuario' }}
+      </button>
+    </div>
+  </form>
+</div>

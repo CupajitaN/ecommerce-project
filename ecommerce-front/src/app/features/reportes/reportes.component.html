@@ -1,0 +1,61 @@
+<app-top-navbar [nombreUsuario]="nombreUsuario"></app-top-navbar>
+
+<div class="p-6 space-y-10">
+  <h2 class="text-2xl font-bold">Reportes del sistema</h2>
+
+  <!-- Productos Activos -->
+  <div class="bg-white shadow rounded p-4">
+    <h3 class="text-lg font-semibold mb-4">Productos Activos</h3>
+    <table class="min-w-full text-sm text-left">
+      <thead class="bg-gray-100 text-gray-700">
+        <tr>
+          <th class="py-2 px-4">ID</th>
+          <th class="py-2 px-4">Nombre</th>
+          <th class="py-2 px-4">Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let producto of productosActivos" class="border-b hover:bg-gray-50">
+          <td class="py-2 px-4">{{ producto.id }}</td>
+          <td class="py-2 px-4">{{ producto.nombre }}</td>
+          <td class="py-2 px-4">{{ producto.stock }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Top 5 combinados -->
+    <div class="bg-white shadow rounded p-4">
+    <h3 class="text-lg font-semibold mb-6 text-center"> Top 5 Más Vendidos y Clientes Frecuentes</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Gráfico de productos -->
+        <div>
+        <h4 class="text-md font-semibold mb-2 text-center"> Productos Más Vendidos</h4>
+        <ngx-charts-bar-vertical
+            [scheme]="'vivid'"
+            [results]="productosMasVendidos"
+            [xAxis]="true"
+            [yAxis]="true"
+            [legend]="false"
+            [showDataLabel]="true"
+            [view]="view">
+        </ngx-charts-bar-vertical>
+        </div>
+
+        <!-- Gráfico de clientes -->
+        <div>
+        <h4 class="text-md font-semibold mb-2 text-center"> Clientes Frecuentes</h4>
+        <ngx-charts-bar-vertical
+            [scheme]="'cool'"
+            [results]="clientesFrecuentes"
+            [xAxis]="true"
+            [yAxis]="true"
+            [legend]="false"
+            [showDataLabel]="true"
+            [view]="view">
+        </ngx-charts-bar-vertical>
+        </div>
+    </div>
+    </div>
+</div>

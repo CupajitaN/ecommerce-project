@@ -1,0 +1,30 @@
+<app-top-navbar [nombreUsuario]="nombreUsuario"></app-top-navbar>
+
+<div class="p-6 max-w-2xl mx-auto space-y-6">
+  <h2 class="text-2xl font-bold">
+    {{ esEdicion ? 'Editar Inventario' : 'Crear Inventario' }}
+  </h2>
+
+  <form (ngSubmit)="guardarInventario()" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Nombre</label>
+      <input type="text" [(ngModel)]="inventario.nombre" name="nombre"
+             class="w-full border rounded px-3 py-2" required />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Cantidad Disponible</label>
+      <input type="number" [(ngModel)]="inventario.cantidadDisponible" name="cantidadDisponible"
+             class="w-full border rounded px-3 py-2" min="0" required />
+    </div>
+
+    <div class="flex justify-end gap-4">
+      <button type="button" (click)="cancelar()" class="border px-4 py-2 rounded hover:bg-gray-100">
+        Cancelar
+      </button>
+      <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+        {{ esEdicion ? 'Actualizar' : 'Crear' }}
+      </button>
+    </div>
+  </form>
+</div>
